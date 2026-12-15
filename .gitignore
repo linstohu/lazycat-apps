@@ -1,0 +1,8 @@
+# 懒猫微服安装包和制包输出
+*.lpk
+/dist/
+/*/dist/
+
+# macOS 文件元数据
+.DS_Store
+._*
