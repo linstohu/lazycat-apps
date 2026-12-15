@@ -1,0 +1,18 @@
+application:
+  subdomain: uptime-kuma
+  background_task: true
+  routes:
+    - /=http://kuma.cloud.lazycat.app.kuma.uptime.lzcapp:3001
+
+services:
+  kuma:
+    # Uptime Kuma 2.5.13 AMD64, mirrored to the Lazycat registry.
+    image: registry.lazycat.cloud/u74148578/louislam/uptime-kuma:5d78d530c367c047
+    binds:
+      - /lzcapp/var/data:/app/data
+    healthcheck:
+      test: ["CMD", "/app/extra/healthcheck"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 4

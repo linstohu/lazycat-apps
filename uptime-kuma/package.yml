@@ -1,0 +1,18 @@
+package: cloud.lazycat.app.kuma.uptime
+version: 2.5.13
+name: Uptime Kuma
+description: 自托管网站与服务监控，支持可用性检查、故障通知和状态页。
+author: Linsto Hu
+homepage: https://github.com/louislam/uptime-kuma
+license: MIT
+min_os_version: 1.5.0
+admin_only: true
+permissions:
+  required:
+    - net.internet
+  optional:
+    - net.lan
+locales:
+  en-US:
+    name: Uptime Kuma
+    description: Self-hosted uptime monitoring for websites and services, with alerts and status pages.
