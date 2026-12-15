@@ -1,0 +1,19 @@
+package: cloud.lazycat.app.metacubexd
+version: 1.280.3
+name: MetaCubeXD
+description: Mihomo 网页管理面板（AMD64），支持 AnyTLS、订阅、规则分流与宿主透明代理。
+author: Linsto Hu
+homepage: https://github.com/MetaCubeX/metacubexd
+license: https://github.com/MetaCubeX/metacubexd/blob/v1.280.1/LICENSE
+min_os_version: 1.5.0
+permissions:
+  required:
+    - net.internet
+    - net.lan
+    - net.host
+    - net.admin
+    - compose.override
+locales:
+  en-US:
+    name: MetaCubeXD
+    description: AMD64 web dashboard for Mihomo with AnyTLS, subscription management, rule-based routing and host transparent proxying.

@@ -1,0 +1,24 @@
+lpk_version: 2
+manifest: lzc-manifest.yml
+icon: icon.png
+contentdir: gateway/content
+buildscript: ./build.sh
+compose_override:
+  services:
+    core:
+      devices:
+        - /dev/net/tun:/dev/net/tun
+      stop_grace_period: 25s
+      healthcheck:
+        test: ["CMD", "node", "/lzcapp/pkg/content/bin/health-core.cjs"]
+        interval: 10s
+        timeout: 5s
+        start_period: 15s
+        retries: 4
+    web:
+      healthcheck:
+        test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/_lpk/health"]
+        interval: 10s
+        timeout: 5s
+        start_period: 15s
+        retries: 4

@@ -1,0 +1,22 @@
+mode: rule
+log-level: info
+allow-lan: false
+
+tun:
+  enable: false
+  device: metacube-lzc
+  stack: mixed
+  auto-route: true
+  auto-redirect: true
+  auto-detect-interface: true
+  iproute2-table-index: 27681
+  iproute2-rule-index: 27682
+  route-exclude-address:
+    - 6.6.6.6/32
+    - 2000::6666/128
+    - 172.18.0.1/32
+
+proxies: []
+proxy-groups: []
+rules:
+  - MATCH,DIRECT

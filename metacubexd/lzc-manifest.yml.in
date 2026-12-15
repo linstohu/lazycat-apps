@@ -1,0 +1,36 @@
+application:
+  subdomain: metacubexd
+  background_task: true
+  multi_instance: false
+  routes:
+    - /=http://web.cloud.lazycat.app.metacubexd.lzcapp:8080
+  health_check:
+    test_url: http://web.cloud.lazycat.app.metacubexd.lzcapp:8080/_lpk/health
+    start_period: 30s
+services:
+  web:
+    image: "@MIRRORED_IMAGE@"
+    entrypoint: /lzcapp/pkg/content/bin/start-web.sh
+    user: root
+    depends_on:
+      - core
+    environment:
+      - CONTROL_TOKEN={{ stable_secret "metacubexd-control-v1" }}
+    binds:
+      - /lzcapp/var/runtime:/run/metacubexd
+  core:
+    image: "@MIRRORED_IMAGE@"
+    entrypoint: /lzcapp/pkg/content/bin/start-core.sh
+    user: root
+    network_mode: host
+    netadmin: true
+    environment:
+      - CONTROL_TOKEN={{ stable_secret "metacubexd-control-v1" }}
+      - CLASH_SECRET={{ stable_secret "metacubexd-clash-v1" }}
+      - CLASH_API_PORT=19095
+      - MIXED_PORT=0
+      - MIHOMO_BIN=/lzcapp/pkg/content/bin/mihomo.sh
+      - NITRO_UNIX_SOCKET=/run/metacubexd/control.sock
+    binds:
+      - /lzcapp/var/data:/data
+      - /lzcapp/var/runtime:/run/metacubexd
