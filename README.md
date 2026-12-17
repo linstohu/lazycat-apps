@@ -8,8 +8,9 @@
 | --- | --- | --- |
 | [MetaCubeXD](metacubexd/) | 通过网页管理 Mihomo，支持订阅、AnyTLS 节点、规则分流和 TUN 透明代理。 | [构建、配置与排查](metacubexd/README.md) |
 | [Uptime Kuma](uptime-kuma/) | 自托管网站和服务的可用性监控，支持故障通知和状态页。 | [构建、安装与首次设置](uptime-kuma/README.md) |
+| [ObsidianSync](obsidian-sync/) | 基于 Obsync 的自托管 LiveSync 服务，提供 Web 控制台与独立设备凭据。 | [构建、安装与同步配置](obsidian-sync/README.md) |
 
-两个应用均适用于运行懒猫系统 1.5.0 或更新版本的 AMD64 微服。请在对应的应用目录中使用 `lzc-cli` 2.x 按文档构建和安装。
+三个应用均以 AMD64 微服为目标。MetaCubeXD 和 Uptime Kuma 要求懒猫系统 1.5.0 或更新版本，ObsidianSync 要求 1.6.0 或更新版本。请在对应目录中使用 `lzc-cli` 2.x 按文档构建和安装。
 
 使用 MetaCubeXD 时，可在要检查的终端或容器里运行 [check-public-ip.sh](metacubexd/scripts/check-public-ip.sh)，对比开启 TUN 前后的公网 IPv4。
 
