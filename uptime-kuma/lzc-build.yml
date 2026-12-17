@@ -1,3 +1,4 @@
 lpk_version: 2
 manifest: lzc-manifest.yml
 icon: icon.png
+contentdir: content
