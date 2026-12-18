@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+umask 077
+
+: "${COUCHDB_PASSWORD:?Lazycat did not provide the CouchDB password}"
+mkdir -p /lzcapp/var/obsync
+
+password_file=$(mktemp /lzcapp/run/.obsync-couchdb-password.XXXXXX)
+trap 'rm -f "$password_file"' EXIT
+printf '%s\n' "$COUCHDB_PASSWORD" > "$password_file"
+mv -f "$password_file" /lzcapp/run/obsync-couchdb-password
+unset COUCHDB_PASSWORD
+
+exec /usr/local/bin/obsync serve

@@ -1,0 +1,18 @@
+[sync]
+listen = "127.0.0.1:8080"
+trusted_proxies = ["127.0.0.1/32"]
+
+[admin]
+listen = "127.0.0.1:8081"
+# Enforce HTTPS and Secure cookies behind the Lazycat router on loopback.
+access = "public"
+trusted_proxies = ["127.0.0.1/32"]
+
+[couchdb]
+url = "http://couchdb:5984"
+admin_user = "admin"
+admin_password_file = "/lzcapp/run/obsync-couchdb-password"
+
+[storage]
+path = "/lzcapp/var/obsync/obsync.db"
+master_key_file = "/lzcapp/var/obsync/master_key"

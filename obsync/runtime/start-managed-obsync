@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+umask 077
+
+: "${OBSYNC_LAZYCAT_ADMIN_PASSWORD:?Lazycat did not provide the Obsync administrator password}"
+export OBSYNC_ADMIN_USERNAME=admin
+export OBSYNC_ADMIN_PASSWORD_FILE=/lzcapp/run/obsync-managed-admin-password
+
+password_file=$(mktemp /lzcapp/run/.obsync-managed-admin-password.XXXXXX)
+trap 'rm -f "$password_file"' EXIT
+printf '%s\n' "$OBSYNC_LAZYCAT_ADMIN_PASSWORD" > "$password_file"
+mv -f "$password_file" "$OBSYNC_ADMIN_PASSWORD_FILE"
+unset OBSYNC_LAZYCAT_ADMIN_PASSWORD OBSYNC_LAZYCAT_GATEWAY_TOKEN
+
+exec /usr/local/bin/start-obsync

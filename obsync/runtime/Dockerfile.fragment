@@ -1,0 +1,6 @@
+# App image used by the Lazycat HTTP router. Reuse the upstream build stage.
+FROM debian:bookworm-slim AS lazycat
+COPY --from=build /out/obsync /usr/local/bin/obsync
+COPY --chmod=0755 lazycat/start-obsync /usr/local/bin/start-obsync
+COPY lazycat/config.toml /etc/obsync/config.toml
+COPY LICENSE /usr/share/doc/obsync/LICENSE

@@ -1,0 +1,40 @@
+application:
+  subdomain: obsync
+  image: embed:obsync
+  run_as: "65532:65532"
+  background_task: true
+  public_path:
+    - /sync
+    - /sync/
+  upstreams:
+    # The local gateway splits console and sync requests using the full URL path.
+    - location: /
+      backend: http://127.0.0.1:8082/
+      disable_trim_location: true
+      backend_launch_command: /lzcapp/pkg/content/obsync-admin-gateway
+  injects:
+    - id: attest-obsync-platform-admin
+      on: request
+      auth_required: false
+      when: ["/*"]
+      do: |
+        ctx.headers.del("X-Obsync-Gateway-Token");
+        if (ctx.safe_uid && ctx.headers.get("X-HC-User-Role") === "ADMIN" && ctx.headers.get("X-HC-SOURCE") === "client") {
+          ctx.headers.set("X-Obsync-Gateway-Token", "{{ stable_secret "obsync-admin-gateway-v1" | sha256sum }}");
+        }
+  environment:
+    OBSYNC_CONFIG: /etc/obsync/config.toml
+    OBSYNC__SYNC__PUBLIC_URL: 'https://{{ .S.AppDomain }}/sync'
+    OBSYNC__ADMIN__PUBLIC_URL: 'https://{{ .S.AppDomain }}'
+    COUCHDB_PASSWORD: '{{ stable_secret "obsync-couchdb-admin-v1" }}'
+    OBSYNC_LAZYCAT_GATEWAY_TOKEN: '{{ stable_secret "obsync-admin-gateway-v1" | sha256sum }}'
+    OBSYNC_LAZYCAT_ADMIN_PASSWORD: '{{ stable_secret "obsync-admin-password-v1" | sha256sum }}'
+
+services:
+  couchdb:
+    image: embed:couchdb
+    environment:
+      COUCHDB_USER: admin
+      COUCHDB_PASSWORD: '{{ stable_secret "obsync-couchdb-admin-v1" }}'
+    binds:
+      - /lzcapp/var/couchdb:/opt/couchdb/data
