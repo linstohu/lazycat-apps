@@ -36,17 +36,19 @@ lzc-cli lpk install dist/Obsync-1.0.0-amd64.lpk --apk=n
 
 ## 首次使用
 
+手机在外网同步时，按 [Obsync 使用指南](SETUP.md) 配置局域网端口转发和 Cloudflare Tunnel，再在 Mac 上上传笔记、在手机上拉取。指南也适用于已经有同步地址的用户，可直接从 LiveSync 配置开始。
+
 1. 用微服管理员账号登录懒猫微服，从启动器打开 **Obsync** 进入控制台。
-2. 在控制台创建用户和仓库，等待仓库就绪，再为每台设备分别添加设备。用二维码导入，或把控制台的一次性连接信息填入 LiveSync。
+2. 在控制台创建用户和仓库，等待仓库就绪，再为每台设备分别添加设备。通过微服客户端同步时可扫码导入。通过公网域名同步时，按使用指南手动填写含 `/sync` 的公网地址。
 
 | LiveSync 字段 | 填写内容 |
 | --- | --- |
-| URI | `https://<实际应用域名>/sync`，以控制台给出的地址为准 |
+| URI | `https://<微服应用域名>/sync` 或 `https://<公网域名>/sync` |
 | Username | 当前设备的 login |
 | Password | 当前设备的 token |
 | Database name | 控制台给出的数据库名 |
 
-LiveSync 设备需要能访问微服应用域名。应用内网关将 `/sync` 和其子路径转发给 Obsync 同步端口，由插件的 HTTP Basic 设备凭据认证。控制台请求由微服验证管理员后，网关通过 Obsync 原有登录接口建立会话。新装的内部管理员密码由微服生成，管理员账号由移植层维护。CouchDB 只在应用网络内可达，Obsync 自行生成控制库主密钥。[懒猫独立鉴权](https://developer.lazycat.cloud/advanced-public-api.html) · [微服身份请求头](https://developer.lazycat.cloud/http-request-headers.html)
+应用内网关将 `/sync` 和其子路径转发给 Obsync 同步端口，由插件的 HTTP Basic 设备凭据认证。控制台请求由微服验证管理员后，网关通过 Obsync 原有登录接口建立会话。新装的内部管理员密码由微服生成，管理员账号由移植层维护。CouchDB 只在应用网络内可达，Obsync 自行生成控制库主密钥。[懒猫独立鉴权](https://developer.lazycat.cloud/advanced-public-api.html) · [微服身份请求头](https://developer.lazycat.cloud/http-request-headers.html)
 
 ## 排查与备份
 
