@@ -12,4 +12,4 @@ printf '%s\n' "$OBSYNC_LAZYCAT_ADMIN_PASSWORD" > "$password_file"
 mv -f "$password_file" "$OBSYNC_ADMIN_PASSWORD_FILE"
 unset OBSYNC_LAZYCAT_ADMIN_PASSWORD OBSYNC_LAZYCAT_GATEWAY_TOKEN
 
-exec /usr/local/bin/start-obsync
+exec /lzcapp/pkg/content/start-obsync

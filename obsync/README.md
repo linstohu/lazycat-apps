@@ -12,18 +12,18 @@
 
 ## 构建与安装
 
-准备 `lzc-cli` 2.0.9 或更新的 2.x 版本、Go 1.20 或更新版本、可用的 Docker BuildKit 和包含指定提交的 Obsync Git 仓库。默认读取 `lazycat-apps` 的同级目录 `obsync`。首编需要下载基础镜像和 Rust、Web 依赖。构建从指定提交导出源码，复用上游 Dockerfile 的编译阶段，LPK 内嵌 Obsync 和官方 CouchDB 镜像。微服登录网关作为 LPK 内容单独编译。
+准备 `lzc-cli` 2.0.9 或更新的 2.x 版本、Go 1.20 或更新版本、可用的 Docker Buildx 和包含指定提交的 Obsync Git 仓库。默认读取 `lazycat-apps` 的同级目录 `obsync`。构建时从指定提交导出源码，复用上游 Dockerfile 的编译阶段，将 Obsync 可执行文件、微服登录网关、配置与许可证放入 LPK。首次构建需要下载编译镜像和 Rust、Web 依赖。
+
+发布脚本调用 `lzc-cli appstore copy-image`，按摘要将官方 Debian 12.15 slim 和 CouchDB 3.5.3 的 `linux/amd64` 镜像复制到懒猫仓库。它使用返回的固定镜像引用渲染 `lzc-manifest.yml.in`，然后执行项目和 LPK 检查。微服安装和运行时从懒猫仓库拉取这两个镜像。[镜像复制与应用发布](https://developer.lazycat.cloud/publish-app.html)
 
 ```sh
 cd obsync
-lzc-cli project lint .
+lzc-cli appstore login
 ./release.sh
 lzc-cli lpk info dist/Obsync-1.0.0-amd64.lpk
 ```
 
-上游仓库位于其他位置时运行 `OBSYNC_SOURCE=/path/to/obsync ./release.sh`。脚本会先检查本地 Docker 镜像库中的 Debian 和 CouchDB 基础镜像，缺少 `linux/amd64` 镜像时先拉取。制包后逐层校验镜像内容，再执行 `lzc-cli lpk lint`。[内嵌镜像](https://developer.lazycat.cloud/getting-started/advanced-vnc-embed-image.html)
-
-`lzc-cli` 2.0.9 的本地打包器可能在读取镜像层时丢失数据，导致微服导入镜像时报 `unexpected EOF`。发布脚本为该版本创建临时 CLI 副本，修正镜像层的读取方式。遇到此错误时，用更新后的 `./release.sh` 重新制包，然后从微服覆盖安装新包。
+上游仓库位于其他位置时运行 `OBSYNC_SOURCE=/path/to/obsync ./release.sh`。已经复制过镜像时，可以设置 `OBSYNC_DEBIAN_IMAGE` 和 `OBSYNC_COUCHDB_IMAGE`，复用对应摘要的 `registry.lazycat.cloud` 固定引用。
 
 `lzc-cli` 2.0.9 的静态字段表遗漏了 `application.run_as`，因此 `project lint` 和制包时会提示该字段未识别。该版本仍会把它写入 LPK 的 `manifest.yml`。懒猫系统 1.6.0 起读取此字段，以 UID/GID `65532:65532` 运行应用并映射持久目录的属主。[Manifest 规范](https://developer.lazycat.cloud/spec/manifest.html#_4-5-run-as-配置)
 
@@ -55,7 +55,7 @@ lzc-cli lpk install dist/Obsync-1.0.0-amd64.lpk --apk=n
 ```sh
 lzc-cli project info --release
 lzc-cli project log --release --service app --follow=false --tail 500
-lzc-cli project exec -- /usr/local/bin/obsync doctor
+lzc-cli project exec -- /lzcapp/pkg/content/obsync doctor
 ```
 
 如果 `project log` 提示应用未运行，先在微服启动器打开 Obsync，再用 `project info --release` 查看实例状态和启动错误。
@@ -86,4 +86,4 @@ lzc-cli project exec --service app --workdir / -- cat /lzcapp/run/obsync-managed
 - 从已接入微服网络的客户端访问同步地址，确认无设备凭据时 `/sync/` 返回 Obsync 的 JSON `401`，使用有效设备凭据时 `/sync/` 与 `/sync/<数据库名>` 返回 `200`。检查 LiveSync 的 CORS 预检、长轮询，以及审计记录能否区分设备来源地址。
 - 确认无微服会话的请求无法由 `/sync` 到达控制台或 `/api`，`5984` 没有转发入口。从两台设备做首次拉取与双向编辑，关闭控制台后继续同步。重启应用并确认原仓库和设备凭据仍可用。
 
-Obsync 和图标使用 Apache-2.0 许可，LPK 的 Obsync 镜像附带上游许可证。CouchDB 使用 Apache-2.0 许可，随官方镜像保留其许可和声明。[Obsync 许可](https://github.com/linstohu/obsync/blob/main/LICENSE) · [CouchDB 官方镜像](https://hub.docker.com/_/couchdb)
+Obsync 和图标使用 Apache-2.0 许可，LPK 附带上游许可证。CouchDB 使用 Apache-2.0 许可，随官方镜像保留其许可和声明。[Obsync 许可](https://github.com/linstohu/obsync/blob/main/LICENSE) · [CouchDB 官方镜像](https://hub.docker.com/_/couchdb)

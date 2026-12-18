@@ -1,13 +1,15 @@
 package: cloud.lazycat.app.obsync
 version: 1.0.0
 name: Obsync
-description: 通过 Self-hosted LiveSync 同步 Obsidian 仓库，支持 Web 管理和独立设备凭据。
+description: 通过 Self-hosted LiveSync 同步 Obsidian 仓库，支持网页管理和独立设备凭据。
 author: Linsto Hu
 homepage: https://github.com/linstohu/obsync
 license: Apache-2.0
 min_os_version: 1.6.0
 admin_only: true
 locales:
-  en-US:
+  en:
     name: Obsync
-    description: Self-hosted Obsidian vault sync via LiveSync, with a web console and per-device credentials.
+  zh-CN:
+    name: Obsync
+    description: 通过 Self-hosted LiveSync 同步 Obsidian 仓库，支持网页管理和独立设备凭据。

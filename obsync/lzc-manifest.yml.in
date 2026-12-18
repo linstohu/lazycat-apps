@@ -1,6 +1,6 @@
 application:
   subdomain: obsync
-  image: embed:obsync
+  image: '@DEBIAN_IMAGE@'
   run_as: "65532:65532"
   background_task: true
   public_path:
@@ -23,7 +23,7 @@ application:
           ctx.headers.set("X-Obsync-Gateway-Token", "{{ stable_secret "obsync-admin-gateway-v1" | sha256sum }}");
         }
   environment:
-    OBSYNC_CONFIG: /etc/obsync/config.toml
+    OBSYNC_CONFIG: /lzcapp/pkg/content/obsync.toml
     OBSYNC__SYNC__PUBLIC_URL: 'https://{{ .S.AppDomain }}/sync'
     OBSYNC__ADMIN__PUBLIC_URL: 'https://{{ .S.AppDomain }}'
     COUCHDB_PASSWORD: '{{ stable_secret "obsync-couchdb-admin-v1" }}'
@@ -32,7 +32,7 @@ application:
 
 services:
   couchdb:
-    image: embed:couchdb
+    image: '@COUCHDB_IMAGE@'
     environment:
       COUCHDB_USER: admin
       COUCHDB_PASSWORD: '{{ stable_secret "obsync-couchdb-admin-v1" }}'

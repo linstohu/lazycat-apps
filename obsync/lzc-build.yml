@@ -2,12 +2,3 @@ lpk_version: 2
 manifest: lzc-manifest.yml
 icon: icon.png
 contentdir: content
-images:
-  obsync:
-    builder: local
-    dockerfile: source/Dockerfile
-  couchdb:
-    builder: local
-    dockerfile-content: |
-      # CouchDB 3.5.3 for linux/amd64.
-      FROM docker.io/library/couchdb@sha256:ab6a15465b006104bb3c54c59ea4250ed6534cbc15f4f4ff02c98e6188e7d2eb

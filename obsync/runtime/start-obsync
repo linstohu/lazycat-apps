@@ -11,4 +11,4 @@ printf '%s\n' "$COUCHDB_PASSWORD" > "$password_file"
 mv -f "$password_file" /lzcapp/run/obsync-couchdb-password
 unset COUCHDB_PASSWORD
 
-exec /usr/local/bin/obsync serve
+exec /lzcapp/pkg/content/obsync serve
